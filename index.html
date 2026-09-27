@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>thayhuyhoa - Tra đáp án chấm chéo Hóa 12</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚗️</text></svg>">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --border-focus: #3b82f6;
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --badge-a: #2563eb;
+      --badge-b: #059669;
+      --badge-c: #d97706;
+      --badge-d: #dc2626;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .brand {
+      text-align: center;
+      margin: 8px 0 24px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid #dbeafe;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+    }
+    .brand p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .label {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 15px;
+      color: #1e293b;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+    }
+    .input-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 14px 42px 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      background: #fafafa;
+      color: #0f172a;
+    }
+    input:focus {
+      background: #fff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      background: #e2e8f0;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #64748b;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0;
+    }
+    .clear-btn.visible {
+      display: flex;
+    }
+    .btn-search {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color .15s, transform .1s;
+      white-space: nowrap;
+    }
+    .btn-search:hover {
+      background: var(--primary-hover);
+    }
+    .btn-search:active {
+      transform: scale(0.98);
+    }
+
+    .msg {
+      margin-top: 10px;
+      color: #dc2626;
+      font-weight: 600;
+      font-size: 14px;
+      min-height: 22px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      animation: fadeIn .2s ease-out;
+    }
+    .result.show {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .code-tag {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .code-num {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .count-pill {
+      font-size: 13px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .btn-copy {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .15s;
+    }
+    .btn-copy:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .btn-copy:active {
+      transform: scale(0.96);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .ans {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .ans b {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .ans span {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.1;
+      display: inline-block;
+    }
+    .ans[data-ans="A"] span { color: var(--badge-a); }
+    .ans[data-ans="B"] span { color: var(--badge-b); }
+    .ans[data-ans="C"] span { color: var(--badge-c); }
+    .ans[data-ans="D"] span { color: var(--badge-d); }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #dbeafe;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #1e3a8a;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .note-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .25s ease, opacity .25s ease;
+      z-index: 9999;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        padding: 16px 12px 36px;
+      }
+      .brand {
+        margin: 4px 0 18px;
+      }
+      .brand h1 {
+        font-size: 26px;
+      }
+      .brand p {
+        font-size: 14px;
+      }
+      .card {
+        padding: 18px 12px;
+        border-radius: 14px;
+      }
+      .search-box {
+        flex-direction: column;
+      }
+      input {
+        padding: 13px 40px 13px 14px;
+        font-size: 17px;
+      }
+      .btn-search {
+        height: 48px;
+        width: 100%;
+        font-size: 16px;
+      }
+      .grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+      .ans {
+        padding: 8px 2px;
+        border-radius: 10px;
+      }
+      .ans b {
+        font-size: 10.5px;
+      }
+      .ans span {
+        font-size: 19px;
+      }
+      .head {
+        margin-bottom: 12px;
+      }
+      .btn-copy {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .card {
+        padding: 14px 8px;
+      }
+      .grid {
+        gap: 4px;
+      }
+      .ans {
+        padding: 6px 1px;
+      }
+      .ans b {
+        font-size: 9.5px;
+      }
+      .ans span {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-badge">🧪 Hóa học 12 • Ester – Lipid</div>
+    <h1>thayhuyhoa</h1>
+    <p>Tra đáp án nhanh để chấm chéo bài kiểm tra Hóa 12</p>
+  </div>
+
+  <div class="card">
+    <label class="label" for="code">Nhập mã đề (101–145)</label>
+    <div class="search-box">
+      <div class="input-wrapper">
+        <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="Ví dụ: 117" autocomplete="off">
+        <button id="clearBtn" class="clear-btn" aria-label="Xóa" title="Xóa">✕</button>
+      </div>
+      <button id="btn" class="btn-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Xem đáp án
+      </button>
+    </div>
+    <div id="msg" class="msg" role="alert"></div>
+
+    <div id="result" class="result">
+      <div class="head">
+        <div class="code-badge">
+          <span class="code-tag">Mã đề:</span>
+          <span id="showCode" class="code-num"></span>
+        </div>
+        <div class="actions">
+          <span class="count-pill">25 câu</span>
+          <button id="copyBtn" class="btn-copy" title="Sao chép toàn bộ đáp án">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Sao chép
+          </button>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div class="note">
+        <span class="note-icon">ℹ️</span>
+        <div><b>Quy định chấm:</b> Mỗi câu đúng được 0,4 điểm (tổng 10 điểm). Học sinh dùng trang này khi giáo viên cho phép chấm chéo sau khi đã nộp bài.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © thayhuyhoa • Tra cứu đáp án trắc nghiệm Hóa 12
+  </div>
+</div>
+
+<div id="toast" class="toast">Đã sao chép đáp án!</div>
+
+<script>
+const keys = {"101": ["A", "C", "B", "A", "C", "B", "B", "C", "B", "A", "C", "A", "D", "A", "C", "B", "D", "C", "D", "C", "D", "B", "A", "D", "D"], "102": ["B", "A", "D", "A", "A", "C", "D", "D", "B", "C", "D", "D", "A", "C", "C", "B", "A", "B", "B", "A", "B", "D", "C", "C", "C"], "103": ["C", "D", "B", "B", "C", "B", "A", "D", "A", "A", "C", "C", "D", "B", "C", "D", "C", "B", "D", "A", "A", "B", "D", "C", "A"], "104": ["C", "A", "B", "A", "B", "C", "B", "B", "B", "A", "D", "C", "A", "A", "C", "D", "C", "D", "B", "A", "C", "D", "C", "D", "D"], "105": ["C", "B", "A", "C", "C", "D", "D", "C", "B", "A", "D", "A", "C", "D", "D", "B", "B", "C", "D", "A", "B", "A", "C", "A", "B"], "106": ["A", "B", "A", "B", "B", "D", "C", "D", "C", "C", "C", "D", "A", "C", "B", "D", "A", "C", "B", "D", "B", "D", "A", "A", "C"], "107": ["A", "D", "C", "D", "B", "D", "D", "A", "B", "C", "D", "A", "C", "D", "C", "A", "B", "B", "A", "B", "C", "A", "C", "C", "B"], "108": ["A", "A", "C", "C", "A", "D", "A", "C", "B", "D", "B", "D", "B", "A", "C", "C", "B", "C", "B", "A", "C", "B", "D", "D", "D"], "109": ["C", "D", "B", "D", "C", "D", "B", "A", "D", "A", "C", "C", "A", "B", "C", "B", "C", "A", "B", "D", "B", "A", "D", "C", "A"], "110": ["C", "A", "D", "D", "B", "B", "A", "B", "D", "A", "D", "A", "B", "C", "A", "B", "A", "D", "C", "B", "C", "C", "D", "C", "C"], "111": ["D", "B", "B", "C", "D", "D", "B", "B", "D", "C", "C", "A", "C", "C", "D", "A", "A", "A", "C", "A", "C", "D", "A", "B", "B"], "112": ["B", "C", "C", "A", "B", "D", "C", "D", "A", "D", "B", "A", "A", "C", "C", "C", "A", "A", "D", "B", "B", "C", "D", "B", "D"], "113": ["A", "B", "D", "B", "B", "B", "A", "D", "A", "D", "D", "C", "B", "A", "A", "C", "C", "C", "A", "C", "C", "B", "D", "D", "C"], "114": ["B", "C", "C", "B", "B", "D", "A", "A", "C", "A", "C", "B", "D", "D", "C", "D", "A", "D", "B", "D", "C", "A", "A", "C", "B"], "115": ["B", "C", "D", "D", "D", "A", "A", "B", "A", "C", "D", "B", "B", "B", "C", "A", "C", "A", "D", "C", "B", "C", "A", "C", "D"], "116": ["A", "C", "D", "C", "D", "C", "D", "A", "B", "C", "A", "D", "D", "B", "C", "A", "C", "B", "D", "A", "B", "C", "A", "B", "B"], "117": ["D", "C", "D", "C", "A", "B", "D", "B", "A", "C", "B", "B", "C", "D", "D", "C", "D", "B", "B", "A", "C", "A", "C", "A", "A"], "118": ["D", "C", "B", "D", "A", "A", "A", "C", "D", "C", "B", "A", "C", "C", "B", "A", "C", "D", "C", "B", "B", "D", "B", "D", "A"], "119": ["B", "D", "C", "D", "B", "C", "D", "D", "C", "A", "B", "A", "B", "D", "C", "B", "C", "D", "C", "A", "C", "A", "A", "A", "B"], "120": ["A", "D", "A", "A", "D", "A", "B", "B", "C", "B", "B", "C", "C", "C", "C", "A", "D", "D", "A", "C", "B", "D", "B", "C", "D"], "121": ["D", "C", "C", "B", "C", "B", "C", "B", "D", "B", "B", "C", "A", "A", "A", "C", "D", "C", "D", "A", "D", "A", "D", "A", "B"], "122": ["A", "C", "C", "A", "D", "C", "C", "A", "C", "D", "D", "C", "B", "B", "A", "B", "B", "A", "B", "D", "B", "A", "C", "D", "D"], "123": ["D", "B", "A", "B", "D", "C", "B", "D", "A", "A", "C", "D", "B", "C", "A", "C", "D", "C", "A", "D", "A", "C", "C", "B", "B"], "124": ["C", "D", "B", "A", "D", "A", "C", "D", "C", "A", "C", "A", "B", "A", "D", "B", "C", "B", "B", "A", "D", "C", "C", "B", "D"], "125": ["D", "D", "D", "D", "B", "A", "A", "D", "B", "A", "B", "B", "C", "A", "C", "C", "D", "C", "A", "C", "B", "A", "C", "C", "B"], "126": ["C", "A", "C", "A", "D", "C", "B", "D", "C", "A", "A", "B", "A", "C", "C", "B", "B", "B", "D", "D", "A", "B", "D", "C", "D"], "127": ["C", "D", "A", "D", "B", "B", "A", "A", "C", "B", "A", "C", "C", "A", "D", "A", "D", "B", "D", "B", "B", "C", "C", "D", "C"], "128": ["A", "B", "A", "D", "B", "D", "B", "D", "D", "B", "C", "B", "A", "C", "D", "A", "B", "A", "A", "C", "C", "C", "D", "C", "C"], "129": ["D", "B", "D", "C", "C", "A", "C", "B", "D", "B", "B", "A", "A", "B", "A", "C", "C", "D", "A", "C", "A", "C", "D", "D", "B"], "130": ["A", "A", "A", "C", "B", "C", "D", "B", "A", "D", "D", "B", "A", "B", "C", "C", "B", "C", "A", "D", "D", "C", "D", "B", "C"], "131": ["C", "C", "B", "B", "A", "D", "B", "D", "C", "C", "C", "B", "D", "B", "A", "D", "C", "A", "A", "A", "D", "B", "C", "D", "A"], "132": ["D", "C", "A", "B", "B", "B", "A", "C", "C", "C", "A", "B", "C", "D", "A", "D", "A", "D", "D", "C", "C", "B", "B", "D", "A"], "133": ["B", "A", "A", "D", "D", "D", "C", "B", "C", "D", "A", "D", "B", "B", "C", "C", "C", "A", "A", "A", "C", "C", "D", "B", "B"], "134": ["D", "A", "A", "C", "D", "C", "D", "B", "C", "B", "B", "D", "A", "B", "C", "C", "A", "B", "A", "D", "C", "D", "B", "C", "A"], "135": ["D", "B", "A", "A", "C", "C", "A", "C", "B", "D", "D", "A", "B", "A", "C", "B", "D", "A", "B", "C", "C", "B", "C", "D", "D"], "136": ["A", "B", "C", "C", "D", "B", "B", "D", "A", "C", "C", "A", "A", "D", "C", "A", "B", "B", "B", "D", "A", "D", "C", "D", "C"], "137": ["A", "D", "B", "D", "D", "C", "A", "C", "D", "B", "B", "C", "D", "C", "B", "A", "C", "A", "C", "C", "A", "A", "D", "B", "B"], "138": ["A", "A", "B", "C", "D", "A", "C", "C", "A", "D", "A", "D", "B", "D", "C", "C", "B", "B", "C", "D", "B", "C", "A", "D", "B"], "139": ["B", "C", "C", "B", "A", "C", "C", "B", "B", "A", "A", "B", "D", "A", "C", "A", "A", "D", "D", "D", "C", "B", "C", "D", "D"], "140": ["C", "D", "B", "D", "D", "C", "B", "C", "B", "C", "D", "A", "B", "A", "C", "A", "B", "B", "C", "A", "D", "C", "A", "D", "A"], "141": ["A", "D", "A", "A", "B", "C", "D", "D", "A", "D", "C", "B", "C", "A", "B", "A", "C", "D", "B", "C", "B", "C", "D", "C", "B"], "142": ["C", "B", "A", "C", "A", "C", "B", "D", "C", "C", "D", "A", "D", "D", "A", "D", "A", "C", "B", "B", "A", "B", "B", "D", "C"], "143": ["D", "D", "D", "C", "C", "A", "C", "A", "B", "D", "A", "D", "B", "B", "A", "B", "B", "C", "C", "A", "B", "C", "D", "C", "A"], "144": ["B", "A", "A", "D", "C", "A", "D", "B", "C", "B", "A", "C", "A", "B", "C", "B", "D", "D", "A", "D", "B", "C", "D", "C", "C"], "145": ["C", "B", "D", "A", "B", "D", "A", "A", "D", "D", "C", "B", "A", "A", "B", "C", "C", "D", "B", "D", "A", "C", "C", "B", "C"]};
+const input = document.getElementById('code');
+const clearBtn = document.getElementById('clearBtn');
+const msg = document.getElementById('msg');
+const result = document.getElementById('result');
+const grid = document.getElementById('grid');
+const showCode = document.getElementById('showCode');
+const copyBtn = document.getElementById('copyBtn');
+const toast = document.getElementById('toast');
+
+let currentCode = '';
+
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function updateClearBtn() {
+  if (input.value.length > 0) {
+    clearBtn.classList.add('visible');
+  } else {
+    clearBtn.classList.remove('visible');
+  }
+}
+
+input.addEventListener('input', () => {
+  input.value = input.value.replace(/\D/g, '').slice(0, 3);
+  updateClearBtn();
+  if (msg.textContent) msg.textContent = '';
+});
+
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  updateClearBtn();
+  input.focus();
+});
+
+function lookup() {
+  const code = input.value.trim();
+  msg.textContent = '';
+  
+  if (!code) {
+    msg.textContent = 'Vui lòng nhập mã đề từ 101 đến 145.';
+    result.classList.remove('show');
+    input.focus();
+    return;
+  }
+  
+  if (!keys[code]) {
+    msg.textContent = `Không tìm thấy mã đề ${code}. Vui lòng nhập mã từ 101 đến 145.`;
+    result.classList.remove('show');
+    return;
+  }
+  
+  currentCode = code;
+  showCode.textContent = code;
+  grid.innerHTML = '';
+  
+  keys[code].forEach((a, i) => {
+    const d = document.createElement('div');
+    d.className = 'ans';
+    d.setAttribute('data-ans', a);
+    d.innerHTML = `<b>Câu ${i + 1}</b><span>${a}</span>`;
+    grid.appendChild(d);
+  });
+  
+  result.classList.add('show');
+  
+  // Thu gọn bàn phím ảo trên điện thoại để học sinh thấy ngay bảng đáp án
+  input.blur();
+  
+  setTimeout(() => {
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+document.getElementById('btn').addEventListener('click', lookup);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') lookup();
+});
+
+copyBtn.addEventListener('click', () => {
+  if (!currentCode || !keys[currentCode]) return;
+  const list = keys[currentCode].map((a, i) => `${i + 1}.${a}`).join('  ');
+  const text = `Đáp án Hóa 12 - Mã đề ${currentCode} (25 câu):\n${list}`;
+  
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép đáp án!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Đã sao chép đáp án!');
+  }
+});
+</script>
+</body>
+</html>
