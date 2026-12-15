@@ -875,7 +875,7 @@
         if (rec[k] === q.statements[Number(k)].answer) okCount++;
       }
       if (keys.length === 4 && okCount === 4) return "ok";
-      if (okCount === 0) return "bad";
+      if (okCount < keys.length) return okCount === 0 ? "bad" : "partial";
       return "partial";
     }
     if (q.type === "short") {
@@ -907,7 +907,13 @@
         topicStats[q.topicId].done++;
       }
       if (st === "ok") topicStats[q.topicId].ok++;
-      if (st === "bad" || st === "partial") wrongIds.push(`Ch${q.topicId}.${q.topicNum}`);
+      if (st === "bad") {
+        wrongIds.push(`Ch${q.topicId}.${q.topicNum}`);
+      } else if (st === "partial" && q.type === "tf") {
+        const rec = state.tf[q.id] || {};
+        const hasWrongStmt = Object.keys(rec).some(k => rec[k] !== q.statements[Number(k)].answer);
+        if (hasWrongStmt) wrongIds.push(`Ch${q.topicId}.${q.topicNum}`);
+      }
 
       if (q.type === "mcq") {
         if (state.mcq[q.id] !== undefined) {
@@ -1036,7 +1042,12 @@
       if (state.typeFilter === "star" && !state.stars[q.id]) return false;
       if (state.typeFilter === "wrong") {
         const st = getItemStatus(q);
-        if (st !== "bad" && st !== "partial") return false;
+        if (st === "bad") return true;
+        if (st === "partial" && q.type === "tf") {
+          const rec = state.tf[q.id] || {};
+          return Object.keys(rec).some(k => rec[k] !== q.statements[Number(k)].answer);
+        }
+        return false;
       }
       if (state.typeFilter === "todo" && getItemStatus(q) !== "none") return false;
       if (kw) {
@@ -1071,7 +1082,15 @@
       tBox.appendChild(b);
     }
 
-    const wrongCount = ITEMS.filter(q => { const s = getItemStatus(q); return s === "bad" || s === "partial"; }).length;
+    const wrongCount = ITEMS.filter(q => {
+      const s = getItemStatus(q);
+      if (s === "bad") return true;
+      if (s === "partial" && q.type === "tf") {
+        const rec = state.tf[q.id] || {};
+        return Object.keys(rec).some(k => rec[k] !== q.statements[Number(k)].answer);
+      }
+      return false;
+    }).length;
     const todoCount = ITEMS.filter(q => getItemStatus(q) === "none").length;
     const starCount = ITEMS.filter(q => state.stars[q.id]).length;
     const calcCount = ITEMS.filter(q => q.isCalc).length;
